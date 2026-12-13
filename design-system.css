@@ -1,0 +1,65 @@
+/* Executive Design System - Unified CSS Variables (Light Theme) */
+:root {
+  /* Core Colors - Executive Palette */
+  --primary-navy: #1e293b;
+  --primary-purple: #3b82f6;
+  --primary-purple-deep: #1d4ed8;
+  --primary-amber: #b45309;
+  
+  /* Semantic Colors */
+  --success-green: #10b981;
+  --warning-orange: #f59e0b;
+  --danger-red: #ef4444;
+  --info-blue: #0284c7;
+  
+  /* Background Layers */
+  --bg-canvas: #f1f5f9;
+  --bg-shell: #ffffff;
+  --bg-sidebar: #0f172a;
+  
+  /* Surface Elements */
+  --surface-glass: rgba(255, 255, 255, 0.95);
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-input: #f8fafc;
+  
+  /* Borders & Dividers */
+  --border-glass: #e2e8f0;
+  --border-strong: #cbd5e1;
+  
+  /* Text Hierarchy */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  
+  /* Typography */
+  --font-display: "Inter", "Segoe UI", sans-serif;
+  --font-main: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+  
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-xxl: 64px;
+  
+  /* Radius Scale */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-xxl: 32px;
+  
+  /* Shadow Scale */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.25);
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}

@@ -1,0 +1,824 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>اللجنة الجغرافية لمنطقة الإسكندرية البترولية | منظومة إدارة ومتابعة المشروعات</title>
+    <meta name="application-version" content="33.00-EXEC" />
+    <link rel="stylesheet" href="styles.css" />
+    <style></style>
+  </head>
+  <body>
+    <!-- ==================== TOP HEADER BAR ==================== -->
+    <header class="top-hero">
+      <div class="hero-brand">
+        <img
+          alt="شعار اللجنة الجغرافية لمنطقة الإسكندرية البترولية"
+          class="committee-logo"
+        />
+        <div class="hero-titles">
+          <h1>اللجنة الجغرافية لمنطقة الإسكندرية البترولية</h1>
+          <p>منظومة إدارة ومتابعة المشروعات</p>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <button class="btn amber" id="openPresentationBtn" type="button">🖥️ وضع العرض التقديمي</button>
+        <div class="mode-switch" role="group" aria-label="وضع العرض">
+          <button class="active" id="execMode" type="button">العرض التنفيذي</button>
+          <button id="detailMode" type="button">المتابعة التفصيلية</button>
+        </div>
+        <button class="btn teal" id="addBtn" type="button">＋ مشروع جديد</button>
+        <button class="btn" id="importBtn" type="button">⇧ استيراد Excel</button>
+        <div class="notification-wrap">
+          <button aria-expanded="false" class="btn" id="notificationBtn" type="button">
+            🔔 التنبيهات <b class="notification-count hidden" id="notificationCount">0</b>
+          </button>
+          <div class="notification-menu hidden" id="notificationMenu">
+            <div class="notification-menu-head">
+              <strong>تعارضات البيانات</strong><span id="notificationSummary">لا توجد تعارضات</span
+              ><button type="button" class="btn icon-only" id="notificationModalClose">×</button>
+            </div>
+            <div class="notification-items" id="notificationItems"></div>
+          </div>
+        </div>
+        <input
+          accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+          class="hidden"
+          id="fileInput"
+          type="file"
+        />
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <!-- ==================== RIGHT RTL SIDEBAR ==================== -->
+      <aside class="sidebar">
+        <div>
+          <div class="nav-section-title">القائمة الرئيسية</div>
+          <nav class="nav">
+            <button class="active" data-page="overview" type="button">
+              <span class="ui-icon-nav"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="8" height="8" rx="1.5" />
+                  <rect x="13" y="3" width="8" height="5" rx="1.5" />
+                  <rect x="13" y="10" width="8" height="11" rx="1.5" />
+                  <rect x="3" y="13" width="8" height="8" rx="1.5" /></svg></span
+              ><span>لوحة القيادة</span>
+            </button>
+            <button data-page="projects" type="button">
+              <span class="ui-icon-nav"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 5h16v14H4z" />
+                  <path d="M4 10h16M9 5v14" /></svg></span
+              ><span>سجل المشروعات</span>
+            </button>
+            <button data-page="companies" type="button">
+              <span class="ui-icon-nav"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M8 8v8M12 8v8M16 8v8" /></svg></span
+              ><span>أداء الشركات المشرفة</span>
+            </button>
+            <button data-page="performance" type="button">
+              <span class="ui-icon-nav"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 20h18" />
+                  <path d="M6 16v-5M12 16V7M18 16v-8" /></svg></span
+              ><span>مؤشرات الأداء</span>
+            </button>
+            <button data-page="analysis" type="button">
+              <span class="ui-icon-nav"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" /></svg></span
+              ><span>التحليل والمقارنة</span>
+            </button>
+
+            <div class="nav-section-title">المتابعة والحوكمة</div>
+            <button data-page="delays" type="button">
+              <span class="ui-icon-nav"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 21V4" />
+                  <path d="M5 4c5-3 8 3 14 0v10c-6 3-9-3-14 0" /></svg></span
+              ><span>المشروعات المتعثرة</span>
+            </button>
+            <button data-page="timeline" type="button">
+              <span class="ui-icon-nav"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M8 3v4M16 3v4M3 10h18" /></svg></span
+              ><span>البرنامج الزمني</span>
+            </button>
+            <button data-page="risks" type="button">
+              <span class="ui-icon-nav"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3 22 20H2L12 3z" />
+                  <path d="M12 9v5M12 17h.01" /></svg></span
+              ><span>مخاطر المشروعات</span>
+            </button>
+            <button data-page="decisions" type="button">
+              <span class="ui-icon-nav"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 6h16M4 12h16M4 18h10" /></svg></span
+              ><span>قرارات اللجنة</span>
+            </button>
+            <button data-page="reports" type="button">
+              <span class="ui-icon-nav"
+                ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M6 3h9l5 5v13H6z" />
+                  <path d="M15 3v5h5M9 13h6M9 17h6" /></svg></span
+              ><span>التقارير والإعدادات</span>
+            </button>
+          </nav>
+        </div>
+        <div>
+          <div class="sidebar-art" id="sidebarRefineryBox" aria-hidden="true"></div>
+          <div class="sidebar-version" id="appVersionBadge">الإصدار 33.00-EXEC</div>
+        </div>
+      </aside>
+
+      <!-- ==================== MAIN WORKSPACE ==================== -->
+      <main class="content">
+        <!-- 1. OVERVIEW -->
+        <section class="section active" id="overview">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div>
+                <h2>لوحة القيادة</h2>
+                <p id="overviewFreshness">الموقف التنفيذي ومؤشرات الأداء العامة لمشروعات اللجنة</p>
+              </div>
+            </div>
+            <div class="filters">
+              <select id="companyFilter" aria-label="تصفية الشركة المشرفة">
+                <option value="">كل الشركات المشرفة</option>
+              </select>
+              <select id="statusFilter" aria-label="تصفية الموقف التنفيذي">
+                <option value="">كل المواقف التنفيذية</option>
+                <option>لم يبدأ</option>
+                <option>جاري</option>
+                <option>متأخر</option>
+                <option>متوقف</option>
+                <option>منتهي</option>
+              </select>
+              <button class="btn icon-only" id="overviewRefreshBtn" type="button" title="تحديث">↻</button>
+            </div>
+          </div>
+          <div class="kpis" id="kpis"></div>
+          <div class="overview-charts">
+            <div class="panel">
+              <div class="panel-ribbon">
+                <h3>توزيع المشروعات حسب الحالة</h3>
+                <span>الموقف الحالي</span>
+              </div>
+              <div id="statusBars"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-ribbon">
+                <h3>موقف تفعيل المشروعات حسب الشركة</h3>
+                <span>نسبة المشروعات المفعّلة</span>
+              </div>
+              <div id="actualPlannedChart"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-ribbon">
+              <h3>المشروعات ذات أولوية المتابعة</h3>
+              <div id="prioritySortControls"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="table-navy-head">
+                <thead>
+                  <tr>
+                    <th>م</th>
+                    <th>كود المشروع</th>
+                    <th>اسم المشروع</th>
+                    <th>الشركة المشرفة</th>
+                    <th>الشركة المنفذة</th>
+                    <th>نسبة الإنجاز</th>
+                    <th>الموقف التنفيذي</th>
+                    <th>تاريخ الانتهاء المتوقع</th>
+                  </tr>
+                </thead>
+                <tbody id="priorityRows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <h3>موقف الشركات المشرفة</h3>
+              <span>القيم الإجمالية موحدة بالجنيه لأغراض المقارنة</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الشركة المشرفة</th>
+                    <th>عدد المشروعات</th>
+                    <th>إجمالي القيمة (مكافئ ج.م)</th>
+                    <th>توزيع العملات</th>
+                    <th>متوسط الإنجاز الفعلي</th>
+                  </tr>
+                </thead>
+                <tbody id="companyDistribution"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PERFORMANCE -->
+        <section class="section" id="performance">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div class="page-head-icon">📈</div>
+              <div>
+                <div class="eyebrow">PORTFOLIO PERFORMANCE</div>
+                <h2>مؤشرات أداء المحفظة</h2>
+                <p id="performanceScopeLabel">جميع المشروعات غير المنتهية</p>
+              </div>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi kpi-value">
+              <div class="kpi-head"><div class="label">نسبة الإنجاز الموزونة بالقيمة</div></div>
+              <div class="kpi-body">
+                <div class="value" id="phase5WeightedValue">—</div>
+                <small class="muted" id="phase5ValueCoverage">—</small>
+              </div>
+            </div>
+            <div class="kpi kpi-avg">
+              <div class="kpi-head"><div class="label">متوسط نسبة الإنجاز الفعلي</div></div>
+              <div class="kpi-body">
+                <div class="value" id="phase5Average">—</div>
+                <small class="muted" id="phase5ProjectCount">—</small>
+              </div>
+            </div>
+            <div class="kpi kpi-delayed">
+              <div class="kpi-head"><div class="label">الفارق عن البرنامج الزمني</div></div>
+              <div class="kpi-body">
+                <div class="value" id="phase5Variance">—</div>
+                <small class="muted">بالنقاط المئوية</small>
+              </div>
+            </div>
+            <div class="kpi kpi-total">
+              <div class="kpi-head"><div class="label">نسبة تحقيق المستهدف</div></div>
+              <div class="kpi-body">
+                <div class="value" id="phase5AchievementRate">—</div>
+                <small class="muted">الفعلي مقابل المستهدف</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ANALYSIS -->
+        <section class="section" id="analysis">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div class="page-head-icon">🕒</div>
+              <div>
+                <div class="eyebrow">PERIOD ANALYSIS</div>
+                <h2>التحليل والمقارنة الدورية</h2>
+                <p>مقارنة معدلات التغير خلال فترة زمنية محددة</p>
+              </div>
+            </div>
+          </div>
+          <div id="analysisComparisonHost"></div>
+          <div class="kpis" id="analysisDeltaKpis"></div>
+        </section>
+
+        <!-- 4. PROJECTS REGISTER (EXACT SAME 4 KPI CARDS AS OVERVIEW) -->
+        <section class="section" id="projects">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div class="page-head-icon">🗂️</div>
+              <div>
+                <h2>سجل المشروعات</h2>
+                <p>استعراض وبحث وتصفية وإدارة المشروعات</p>
+              </div>
+            </div>
+            <div class="filters">
+              <button class="btn teal" id="registerAddBtn" type="button">＋ إضافة مشروع</button>
+              <button class="btn" id="registerExportBtn" type="button">⇩ تصدير Excel</button>
+              <button class="btn" type="button" onclick="window.print()">🖨️ طباعة</button>
+            </div>
+          </div>
+          <!-- Exact 4 KPI Cards matching Overview -->
+          <div class="kpis" id="projectRegisterKpis"></div>
+
+          <div class="filters-strip">
+            <input id="searchProject" placeholder="🔍 ابحث باسم المشروع أو الكود أو الشركة..." />
+            <select id="registerCompanyFilter">
+              <option value="">كل الشركات المشرفة</option>
+            </select>
+            <select id="projectStatus">
+              <option value="">كل المواقف التنفيذية</option>
+              <option>لم يبدأ</option>
+              <option>جاري</option>
+              <option>متأخر</option>
+              <option>متوقف</option>
+              <option>منتهي</option>
+            </select>
+            <button class="btn amber" id="resetProjectFilters" type="button">إعادة ضبط</button>
+          </div>
+
+          <div class="panel">
+            <div class="register-toolbar">
+              <div id="projectResultCount" class="muted"></div>
+              <div id="registerSortControls" class="table-sort-controls"></div>
+            </div>
+            <div class="table-wrap project-register-table-wrap">
+              <table class="projects-list-table table-navy-head">
+                <thead>
+                  <tr>
+                    <th>م</th>
+                    <th>الكود</th>
+                    <th>اسم المشروع</th>
+                    <th>الشركة المشرفة</th>
+                    <th>الشركة المنفذة</th>
+                    <th>القيمة</th>
+                    <th>الإنجاز</th>
+                    <th>الانتهاء المتوقع</th>
+                    <th>الموقف التنفيذي</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="projectRows"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar" id="projectPaginationBar"></div>
+          </div>
+        </section>
+
+        <!-- 5. COMPANIES -->
+        <section class="section" id="companies">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div class="page-head-icon">🏢</div>
+              <div>
+                <div class="eyebrow">COMPANY PERFORMANCE</div>
+                <h2>أداء الشركات المشرفة</h2>
+                <p>مقارنة الأداء التنفيذي والزمني للمشروعات التابعة لكل شركة</p>
+              </div>
+            </div>
+          </div>
+          <div class="kpis" id="companyPerformanceKpis"></div>
+          <div class="panel">
+            <div class="panel-ribbon">
+              <h3>ترتيب الشركات المشرفة</h3>
+              <span>ترتيب استرشادي</span>
+            </div>
+            <div id="companyRankingCards" style="display: grid; gap: 10px"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><h3>مقارنة تفصيلية</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الترتيب</th>
+                    <th>الشركة المشرفة</th>
+                    <th>المشروعات</th>
+                    <th>الفعلي</th>
+                    <th>المخطط</th>
+                    <th>الفارق</th>
+                    <th>متأخر</th>
+                    <th>متوقف</th>
+                    <th>منتهي</th>
+                  </tr>
+                </thead>
+                <tbody id="companyRows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div id="companyDrilldown"></div>
+        </section>
+
+        <!-- 6. DELAYS -->
+        <section class="section" id="delays">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div class="page-head-icon">⚠️</div>
+              <div>
+                <div class="eyebrow">RISKS &amp; ACTIONS</div>
+                <h2>المشروعات المتعثرة والمتوقفة</h2>
+                <p>الحالات التي تتطلب تدخلًا ومتابعة</p>
+              </div>
+            </div>
+          </div>
+          <div class="kpis" id="delayKpis"></div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="table-navy-head">
+                <thead>
+                  <tr>
+                    <th>المشروع</th>
+                    <th>الشركة</th>
+                    <th>الموقف التنفيذي</th>
+                    <th>مدة التأخير</th>
+                    <th>السبب المختصر</th>
+                    <th>الإجراء المطلوب</th>
+                    <th>المسؤول</th>
+                  </tr>
+                </thead>
+                <tbody id="delayRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. TIMELINE -->
+        <section class="section" id="timeline">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div class="page-head-icon">📅</div>
+              <div>
+                <div class="eyebrow">PROJECT SCHEDULE</div>
+                <h2>البرنامج الزمني</h2>
+                <p>مواعيد البداية والانتهاء والموقف الزمني</p>
+              </div>
+            </div>
+          </div>
+          <div class="kpis" id="forecastKpis"></div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="table-navy-head">
+                <thead>
+                  <tr>
+                    <th>المشروع</th>
+                    <th>قرارات اللجنة</th>
+                    <th>تاريخ البداية</th>
+                    <th>المدة</th>
+                    <th>الانتهاء المحسوب</th>
+                    <th>الانتهاء التعاقدي</th>
+                    <th>الموقف الزمني</th>
+                  </tr>
+                </thead>
+                <tbody id="timelineRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. RISKS -->
+        <section class="section" id="risks">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div class="page-head-icon">🛡️</div>
+              <div>
+                <div class="eyebrow">RISK REGISTER</div>
+                <h2>مخاطر المشروعات</h2>
+                <p>تقييم آلي استرشادي مع مراجعة يدوية موثقة</p>
+              </div>
+            </div>
+          </div>
+          <div class="kpis" id="riskKpis"></div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="table-navy-head">
+                <thead>
+                  <tr>
+                    <th>المشروع</th>
+                    <th>الشركة</th>
+                    <th>التقييم الآلي</th>
+                    <th>التقييم المعتمد</th>
+                    <th>سبب المراجعة</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="riskRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. DECISIONS -->
+        <section class="section" id="decisions">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div class="page-head-icon">📜</div>
+              <div>
+                <div class="eyebrow">COMMITTEE DECISIONS</div>
+                <h2>سجل قرارات اللجنة</h2>
+                <p>متابعة التكليفات والمرفقات</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="form-grid" id="decisionForm">
+              <div class="form-field">
+                <label>رقم القرار</label><input id="decisionNumber" placeholder="مثال: 12" />
+              </div>
+              <div class="form-field">
+                <label>رقم الجلسة</label><input id="decisionSession" placeholder="رقم الجلسة" />
+              </div>
+              <div class="form-field">
+                <label>السنة</label><input id="decisionYear" type="number" min="2000" max="2100" placeholder="2026" />
+              </div>
+              <div class="form-field"><label>تاريخ الاستحقاق</label><input id="decisionDueDate" type="date" /></div>
+              <div class="form-field full">
+                <label>المشروعات المرتبطة بالقرار</label
+                ><select id="decisionProject" multiple size="4" style="min-height: 110px"></select>
+              </div>
+              <div class="form-field full">
+                <label>نص القرار / التكليف</label><textarea id="decisionText" rows="2"></textarea>
+              </div>
+              <div class="form-field"><label>الجهة المسؤولة</label><input id="decisionOwner" /></div>
+              <div class="form-field">
+                <label>موقف التنفيذ</label
+                ><select id="decisionStatus">
+                  <option>مفتوح</option>
+                  <option>جارٍ التنفيذ</option>
+                  <option>متعثر</option>
+                  <option>تم التنفيذ</option>
+                  <option>ملغي</option>
+                </select>
+              </div>
+              <div class="form-field full"><label>ملاحظات</label><input id="decisionNotes" /></div>
+              <div class="form-field full">
+                <label>مرفق القرار (PDF أو صورة حتى 15MB)</label
+                ><input id="decisionAttachment" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />
+                <div id="decisionAttachmentHint" class="muted" style="font-size: 13px"></div>
+              </div>
+              <div class="form-field full">
+                <button class="btn teal" id="addDecision" type="button">＋ إضافة القرار</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="table-navy-head">
+                <thead>
+                  <tr>
+                    <th>مرجع القرار</th>
+                    <th>المشروعات</th>
+                    <th>نص القرار</th>
+                    <th>المسؤول</th>
+                    <th>الاستحقاق</th>
+                    <th>الموقف</th>
+                    <th>ملاحظات</th>
+                    <th>المرفق</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="decisionRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. REPORTS, SETTINGS, LOGOS & COVER -->
+        <section class="section" id="reports">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div class="page-head-icon">⚙️</div>
+              <div>
+                <div class="eyebrow">REPORTS &amp; SETTINGS</div>
+                <h2>التقارير وإدارة البيانات والشعارات</h2>
+                <p>تصدير السجلات، النسخ الاحتياطي، أسعار الصرف، وشعارات الشركات</p>
+              </div>
+            </div>
+          </div>
+          <div class="kpis" id="reportsSummary"></div>
+          <div class="detail-grid" style="margin-bottom: 16px">
+            <div class="panel">
+              <div class="panel-ribbon">
+                <h3>التقارير والتصدير</h3>
+                <span>Excel / PDF</span>
+              </div>
+              <div class="actions">
+                <button class="btn primary" id="printPageButton" type="button">🖨️ طباعة / PDF</button
+                ><button class="btn" id="exportCsv" type="button">المشروعات Excel</button
+                ><button class="btn" id="exportDecisions" type="button">القرارات Excel</button
+                ><button class="btn" id="exportRisks" type="button">المخاطر Excel</button
+                ><button class="btn" id="exportFinance" type="button">المالية Excel</button
+                ><button class="btn" id="exportChanges" type="button">التعديلات Excel</button>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-ribbon">
+                <h3>النسخ الاحتياطي</h3>
+                <span>JSON شامل</span>
+              </div>
+              <div class="actions">
+                <button class="btn teal" id="backupBtn" type="button">⇩ تنزيل نسخة احتياطية</button
+                ><button class="btn amber" id="restoreBtn" type="button">⇧ استعادة نسخة</button
+                ><button class="btn danger" id="clearBtn" type="button">مسح كل البيانات</button
+                ><input accept=".json" class="hidden" id="restoreInput" type="file" />
+              </div>
+            </div>
+          </div>
+          <div class="detail-grid" style="margin-bottom: 16px">
+            <div class="panel">
+              <div class="panel-title"><h3>أسعار الصرف الموحدة</h3></div>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label>الدولار الأمريكي (USD → ج.م)</label><input id="fxUsdInput" type="number" min="1" step="0.01" />
+                </div>
+                <div class="form-field">
+                  <label>اليورو (EUR → ج.م)</label><input id="fxEurInput" type="number" min="1" step="0.01" />
+                </div>
+              </div>
+              <div class="actions"><button class="btn primary" id="saveFxBtn" type="button">حفظ الأسعار</button></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><h3>قالب الاستيراد الموحد</h3></div>
+              <p class="muted" style="font-size: 13px">نموذج Excel متوافق للاستيراد الجماعي للمشروعات.</p>
+              <button class="btn" id="downloadCsvTemplate" type="button">⇩ تنزيل نموذج Excel</button>
+            </div>
+          </div>
+          <div class="panel" id="companyLogosPanel"></div>
+        </section>
+
+        <!-- 11. PROJECT DETAIL -->
+        <section class="section" id="projectDetail">
+          <div class="breadcrumb-bar">
+            <span>المشروعات</span><span>‹</span
+            ><span style="cursor: pointer; color: var(--navy)" onclick="go('projects')">سجل المشروعات</span
+            ><span>‹</span><span>ملف المشروع</span>
+          </div>
+          <div class="project-hero-banner">
+            <div>
+              <h2 id="detailTitle">تفاصيل المشروع</h2>
+              <p id="detailSub" class="muted" style="margin: 3px 0 0"></p>
+            </div>
+            <div id="detailHeroBadges" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"></div>
+            <div class="filters">
+              <button class="btn" id="backProjects" type="button">العودة للمشروعات ‹</button
+              ><button class="btn primary" id="editProject" type="button">✎ تعديل</button
+              ><button class="btn" type="button" onclick="window.print()">🖨️ طباعة</button>
+            </div>
+          </div>
+          <div id="detailContent"></div>
+        </section>
+
+        <!-- 12. PROJECT FORM -->
+        <section class="section" id="projectForm">
+          <div class="page-head">
+            <div class="page-head-title">
+              <div class="page-head-icon">📝</div>
+              <div>
+                <h2 id="formTitle">إضافة مشروع جديد</h2>
+                <p>البيانات الأساسية والتعاقدية</p>
+              </div>
+            </div>
+            <button class="btn" id="cancelForm" type="button">إلغاء</button>
+          </div>
+          <div class="panel">
+            <form id="projectFormEl">
+              <div class="form-grid" id="formFields"></div>
+              <div class="actions">
+                <button class="btn teal" type="submit">✓ حفظ المشروع</button
+                ><button class="btn" id="cancelForm2" type="button">إلغاء</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ==================== FULLSCREEN, VIEWER & PRESENTATION SHELL ==================== -->
+    <button
+      id="appFullscreenToggle"
+      type="button"
+      aria-label="عرض بملء الشاشة"
+      aria-pressed="false"
+      title="عرض بملء الشاشة"
+    >
+      <svg
+        class="fs-enter-icon"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3" />
+      </svg>
+      <svg
+        class="fs-exit-icon"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M8 3v5H3M16 3v5h5M3 16h5v5M21 16h-5v5" />
+      </svg>
+    </button>
+
+    <div class="project-photo-viewer" id="projectPhotoViewer" role="dialog" aria-modal="true">
+      <button type="button" class="btn project-photo-viewer-close" data-close-project-photo>إغلاق ✕</button>
+      <button type="button" class="btn project-photo-nav project-photo-prev" data-photo-prev>‹</button>
+      <div>
+        <img id="projectPhotoViewerImg" alt="صورة المشروع" />
+        <div id="projectPhotoViewerCounter" class="project-photo-viewer-counter"></div>
+      </div>
+      <button type="button" class="btn project-photo-nav project-photo-next" data-photo-next>›</button>
+    </div>
+
+    <div class="pres-overlay" id="presOverlay" role="dialog" aria-modal="true" aria-label="وضع العرض التقديمي">
+      <svg class="pres-bg-geo" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="leftRay" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6486A6" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <g id="refinerySketch">
+            <line x1="0" y1="420" x2="620" y2="420" stroke-width="1.5" />
+            <path
+              d="M90 420 V110 a18 18 0 0 1 36 0 V420 M165 420 V75 a14 14 0 0 1 28 0 V420 M235 420 V175 a12 12 0 0 1 24 0 V420"
+            />
+            <path
+              d="M90 150h36M90 190h36M90 230h36M90 270h36M90 310h36M165 120h28M165 165h28M165 210h28M126 115h39M193 185h42M259 240h95"
+            />
+            <rect x="275" y="240" width="120" height="22" />
+            <path d="M275 240 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22" />
+            <line x1="290" y1="262" x2="290" y2="420" />
+            <line x1="380" y1="262" x2="380" y2="420" />
+            <path d="M410 420 V315 q45 -18 90 0 V420" />
+            <ellipse cx="455" cy="315" rx="45" ry="7" />
+            <circle cx="555" cy="355" r="40" />
+            <line x1="528" y1="384" x2="520" y2="420" />
+            <line x1="582" y1="384" x2="590" y2="420" />
+            <line x1="555" y1="395" x2="555" y2="420" />
+          </g>
+        </defs>
+        <polygon points="0,0 460,0 130,1080 0,1080" fill="url(#leftRay)" />
+        <polygon points="1920,0 1640,0 1920,440" fill="url(#leftRay)" opacity=".55" />
+        <line x1="0" y1="540" x2="340" y2="0" stroke="rgba(196,154,74,0.22)" stroke-width="1.5" />
+        <use
+          href="#refinerySketch"
+          transform="translate(-20,210) scale(1.2)"
+          stroke="rgba(23,50,77,0.12)"
+          fill="none"
+        />
+        <use
+          href="#refinerySketch"
+          transform="translate(1350,640) scale(0.92)"
+          stroke="rgba(100,134,166,0.12)"
+          fill="none"
+        />
+      </svg>
+
+      <div class="pres-stage" id="presStage"></div>
+
+      <div class="pres-filter-popover" id="presFilterPopover">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+          "
+        >
+          <strong>إعدادات العرض التقديمي</strong
+          ><button type="button" class="pres-dock-btn" id="presClosePopover">×</button>
+        </div>
+        <div>
+          <label style="font-size: 12px">الشركة المشرفة</label
+          ><select id="presCompanyFilter">
+            <option value="">كل الشركات المشرفة</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size: 12px">نطاق المشروعات</label
+          ><select id="presScopeFilter">
+            <option value="all">جميع المشروعات (بما فيها المنتهية)</option>
+            <option value="active">الجارية والمتأخرة والمتوقفة فقط</option>
+            <option value="critical">المتأخرة والمتوقفة فقط</option>
+            <option value="done">المكتملة والمنتهية فقط</option>
+          </select>
+        </div>
+        <details class="pres-order-details" id="presOrderDetails">
+          <summary>ترتيب المشروعات</summary>
+          <p id="presOrderScopeLabel"></p>
+          <ol class="pres-order-list" id="presOrderList"></ol>
+          <button type="button" class="btn" id="presOrderReset">استعادة الترتيب الافتراضي</button>
+        </details>
+        <button type="button" class="btn primary" id="presManageLogosShortcut" style="width: 100%">
+          🖼️ إدارة شعارات الشركات وصورة الغلاف
+        </button>
+      </div>
+
+      <div class="pres-dock" id="presDock">
+        <button type="button" class="pres-dock-btn" id="presPrevBtn" title="السابق (→)">→</button>
+        <span class="pres-dock-counter" id="presCounter" style="font-size: 12.5px; font-weight: 800; padding: 0 6px"
+          >1 / 1</span
+        >
+        <button type="button" class="pres-dock-btn" id="presNextBtn" title="التالي (←)">←</button>
+        <select class="pres-dock-jump" id="presJumpSelect" aria-label="انتقال لشريحة"></select>
+        <button type="button" class="pres-dock-btn" id="presAutoPlayBtn" title="تشغيل/إيقاف العرض التلقائي">▶</button>
+        <button type="button" class="pres-dock-btn" id="presFilterToggle" title="إعدادات العرض">⚙</button>
+        <button type="button" class="pres-dock-btn" id="presExportPdfBtn" title="تصدير شرائح PDF (16:9)">🖨</button>
+        <button type="button" class="pres-dock-btn" id="presFullscreenBtn" title="ملء الشاشة">⛶</button>
+        <button type="button" class="pres-dock-btn danger" id="presCloseBtn" title="خروج (Esc)">✕</button>
+      </div>
+    </div>
+
+    <input type="file" accept="image/jpeg,image/png,image/webp" id="presDirectCoverInput" class="hidden" />
+    <div id="presPrintDeck" aria-hidden="true"></div>
+    <script src="scripts.js"></script>
+  </body>
+</html>
